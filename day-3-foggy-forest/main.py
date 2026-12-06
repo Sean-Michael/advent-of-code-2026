@@ -1,3 +1,6 @@
+from collections import Counter
+from collections import defaultdict
+
 """
 The map is a grid where each position either contains a tree (#) or just ground (.).
 Your job is to count the number of times that four trees occur exactly at the four corners of a grid-aligned square.
@@ -55,7 +58,14 @@ def main():
     trees = {y: x[]}
     """
     trees_dict = {i: [x for x, y in tree_map if y == i] for i in range(len(grid_map))}
-    print(trees_dict.get(2))
+    # print(trees_dict.get(2))
+    freq_dict = defaultdict(list)
+    for y_key in trees_dict:
+        tree_list = trees_dict.get(y_key)
+        if tree_list is not None:
+            for x_val in tree_list:
+                freq_dict[x_val].append(y_key)
+    print(freq_dict.get(8))
 
 
 """Brute-force I think find every matching x val across rows,
