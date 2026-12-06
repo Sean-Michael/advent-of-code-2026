@@ -1,3 +1,4 @@
+from collections import defaultdict
 from itertools import combinations
 
 
@@ -14,29 +15,23 @@ def main():
         if symbol == "#"
     ]
 
-    trees_dict = {i: [x for x, y in tree_map if y == i] for i in range(len(grid_map))}
+    trees_dict = defaultdict(list)
+    for x, y in tree_map:
+        trees_dict[y].append(x)
 
-    squares = []
+    squares = 0
     for i in range(len(grid_map)):
         x_vals = trees_dict.get(i)
         if x_vals:
             pairs = list(combinations(x_vals, 2))
 
             for p in pairs:
-                """
-                Build a square of points:
-                    ab
-                    cd
-                """
                 a, b = p
                 length = b - a
-                c = (a, i + length)
-                d = (b, i + length)
                 candidates = trees_dict.get(i + length)
                 if candidates and a in candidates and b in candidates:
-                    squares.append((a, b, c, d))
-
-    print(f"Part 1 Answer: {len(squares)}")
+                    squares += 1
+    print(f"Part 1 Answer: {squares}")
 
 
 if __name__ == "__main__":
