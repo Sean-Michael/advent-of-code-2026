@@ -5,10 +5,10 @@ dir=$1
 if [ -d "$dir" ]; then
     echo "Directory '$dir' already exists."
 else
-    mkdir "$dir"
+    mkdir "$dir" || echo "Error creating directory"; exit 1
 fi
 
-touch ./"$dir"/input.xt
+touch ./"$dir"/input.txt
 
 cat << EOF >> ./"$dir"/main.py
 def main():

@@ -1,6 +1,7 @@
 def main():
     with open("input.txt", "r") as f:
-        pass
+        lines = f.readlines()
+    print(lines)
 
 
 if __name__ == "__main__":
