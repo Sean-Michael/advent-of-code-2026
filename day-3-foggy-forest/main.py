@@ -36,9 +36,32 @@ def main():
         if symbol == TREE
     ]
 
-    first_row = [x for x, y in tree_map if y == 0]
-    print(first_row)
+    # first_row = [x for x, y in tree_map if y == 0]
+    # print(first_row)
+    """    for i in range(len(grid_map)):
+        # print(f"Row: {i} Trees: {[x for x, y in tree_map if y == i]}")
+        current_row = [x for x, y in tree_map if y == i]
+        matches = dict((key, i) for key in current_row)
+        j = i + 1
+        while j < len(grid_map):
+            search_row = [
+                x for x, y in tree_map if y == j
+            ]  # this is a horrible way to do this lol
+    """
 
+    """
+    I'm thinking I should actually use a dictionary. 
+    Like maybe just:
+    trees = {y: x[]}
+    """
+    trees_dict = {i: [x for x, y in tree_map if y == i] for i in range(len(grid_map))}
+    print(trees_dict.get(2))
+
+
+"""Brute-force I think find every matching x val across rows,
+    then check if those matches have a cooresponding one.
+    Will go top down left right to avoid duplication .. and I'll just increase a count
+    rather than moving on because multiple could exist per row and col.."""
 
 if __name__ == "__main__":
     main()
